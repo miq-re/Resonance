@@ -1,5 +1,6 @@
 local sources = {}
-sources.Intro = [====[
+sources.Intro =
+    [====[
 local Intro = {}
 
 function Intro.Play()
@@ -10,7 +11,8 @@ end
 return Intro
 ]====]
 --maincheat
-sources.Library = [====[
+sources.Library =
+    [====[
 local requireModule = ...
 local cloneref = (cloneref or clonereference or function(instance: any)
     return instance
@@ -14881,7 +14883,8 @@ end
 getgenv().Library = Library
 return Library
 ]====]
-sources.ThemeManager = [====[
+sources.ThemeManager =
+    [====[
 local cloneref = (cloneref or clonereference or function(instance: any)
     return instance
 end)
@@ -16027,7 +16030,8 @@ end
 getgenv().ObsidianThemeManager = ThemeManager
 return ThemeManager
 ]====]
-sources.SaveManager = [====[
+sources.SaveManager =
+    [====[
 local cloneref = (cloneref or clonereference or function(instance: any)
     return instance
 end)
@@ -17087,7 +17091,8 @@ end
 SaveManager:BuildFolderTree()
 return SaveManager
 ]====]
-sources.Icons = [====[
+sources.Icons =
+    [====[
 local Lucide = {}
 
 local IS_GETCUSTOMASSET_BROKEN = false
@@ -17169,7 +17174,8 @@ end
 
 return Lucide
 ]====]
-sources.Main = [====[
+sources.Main =
+    [====[
 local requireModule, reloadPath, registerCleanup = ...
 local cloneref = cloneref or clonereference or function(value) return value end
 local gethui = gethui or get_hidden_gui or function() return game:GetService("CoreGui") end
@@ -18069,12 +18075,12 @@ do
 								CachedRegions = {},
 								Regions = {},
 								RegionNames = {
-									"Automatic",
-									"EU",
-									"North America",
-									"South America",
-									"Asia",
-									"Oceania",
+									"自動",
+									"欧州連合",
+									"北アメリカ",
+									"南アメリカ",
+									"アジア",
+									"オセアニア",
 								},
 								AutomaticCountry = nil,
 								PlayerCoordinates = nil,
@@ -35077,29 +35083,29 @@ Escape Timer: %*]]
 				local floor = math.floor
 				local dataPing = Stats2.Network.ServerStatsItem["Data Ping"]
 				local getValue = dataPing.GetValue
-								setText(v23, ("Resonance %s | %s fps | %s ms"):format("v2.10", math.floor(Stats2.Workspace.Heartbeat:GetValue()), floor(getValue(dataPing))))
+								setText(v23, ("レゾナンス %s | %s フレームレート | %s ミリセカンド"):format("v2.10", math.floor(Stats2.Workspace.Heartbeat:GetValue()), floor(getValue(dataPing))))
 				task.wait(1)
 			end
 		end)
 
 		tbl15 = {
 			Home = v19:AddTab("<b>ホーム</b>", "house", "プロフィール, 統計"),
-			Player = v19:AddTab("<b>プレイヤー</b>", "person-standing", "自分自身に応用できること"),
-			Combat = v19:AddTab("<b>コンバット</b>", "hand", "つかむ/線/オーラ関連"),
+			Player = v19:AddTab("<b>プレイヤー</b>", "person-standing", "自分に適用できること"),
+			Combat = v19:AddTab("<b>戦闘</b>", "hand", "つかむ/ライン/オーラの設定"),
 			Invincibility = v19:AddTab("<b>無敵</b>", "shield", "防衛"),
 			Target = v19:AddTab("<b>ターゲット</b>", "crosshair", "シングル/複数のターゲットアクション"),
-			Blobman = v19:AddTab("<b>ブロブマン</b>", "venetian-mask", "シングル/複数のブロブマン・ターゲット・アクション"),
+			Blobman = v19:AddTab("<b>ブロブマン</b>", "venetian-mask", "シングル/複数のブロブマンターゲットアクション"),
 			Toys = v19:AddTab("<b>おもちゃ</b>", "shapes", "おもちゃを使ってできること"),
-			Visual = v19:AddTab("<b>見た目</b>", "eye", "あなたにしか見えないもの"),
-			AutoClicker = v19:AddTab("<b>自動クリッカー</b>", "mouse-pointer-click", "プレイヤーをフィギュアにする"),
-			Keybinds = v19:AddTab("<b>キーバインド</b>", "keyboard", "特定の操作を行うために押せるキーバインド"),
-			Misc = v19:AddTab("<b>三シック</b>", "funnel", "その他"),
+			Visual = v19:AddTab("<b>ビジュアル</b>", "eye", "あなたにしか見えないもの"),
+			AutoClicker = v19:AddTab("<b>オートクリック</b>", "mouse-pointer-click", "プレイヤーをフィギュアにする"),
+			Keybinds = v19:AddTab("<b>キー割り当て</b>", "keyboard", "特定の操作を行うために押せるキーバインド"),
+			Misc = v19:AddTab("<b>その他</b>", "funnel", "他の設定"),
 			Lists = v19:AddTab("<b>リスト</b>", "scroll-text", "その他、便利なドロップダウン"),
-			Settings = v19:AddTab("<b>設定</b>", "settings", "GUIのせってい"),
+			Settings = v19:AddTab("<b>設定</b>", "settings", "GUI設定"),
 		}
 
 	do
-		local Greetings = tbl15.Home:AddLeftGroupbox("Greetings", "chess-queen")
+		local Greetings = tbl15.Home:AddLeftGroupbox("ご挨拶", "chess-queen")
 		local thumbnail = string.format("rbxthumb://type=AvatarBust&id=%d&w=180&h=180", localPlayer.UserId)
 		local avatar = Greetings:AddImage("MyIcon", {
 			Image = thumbnail,
@@ -35139,30 +35145,30 @@ Escape Timer: %*]]
 		end)
 
 		local hour = tonumber(os.date("%H")) or 12
-		local greeting = "Night"
+		local greeting = "夜"
 		if hour >= 5 and hour < 12 then
-			greeting = "Morning"
+			greeting = "朝"
 		elseif hour >= 12 and hour < 17 then
-			greeting = "Afternoon"
+			greeting = "昼"
 		elseif hour >= 17 and hour < 21 then
-			greeting = "Evening"
+			greeting = "夕方"
 		end
 		Greetings:AddLabel({ Text = ("%s, <b>%s</b> "):format(greeting, localPlayer.DisplayName), DoesWrap = true })
 		Greetings:AddDivider()
-		Greetings:AddLabel({ Text = "<b><font color=\"#fffb00\">Resonance crack</font></b>へようこそ！", DoesWrap = true })
+		Greetings:AddLabel({ Text = "<b><font color=\"#fffb00\">レゾナンス</font></b> へようこそ！", DoesWrap = true })
 		Greetings:AddLabel({ Text = "cracked by: <font color=\"#baa4ff\">miq_ozeuzeu2</font>", DoesWrap = true })
-		Greetings:AddLabel({ Text = "dont stop using cracks! ts crack is so cool", DoesWrap = true })
+		Greetings:AddLabel({ Text = "クラックの使用をやめないで！このクラック、最高にイケてるよ。", DoesWrap = true })
 	end
 
 		do
-			local Statistics = tbl15.Home:AddRightGroupbox("Statistics", "chart-no-axes-combined")
+			local Statistics = tbl15.Home:AddRightGroupbox("統計", "chart-no-axes-combined")
 			Statistics:AddLabel("CurrentTime", { Text = "現在の時間: 00:00", DoesWrap = true })
-			Statistics:AddLabel("VerLabel", { Text = ("現在のスクリプトのバージョン: <b>%*</b>"):format("v2.10"), DoesWrap = true })
+			Statistics:AddLabel("VerLabel", { Text = ("現在のスクリプトバージョン: <b>%*</b>"):format("v2.10"), DoesWrap = true })
 			Statistics:AddLabel("TogglesCurrentlyOn", { Text = "現在有効なトグル: 0", DoesWrap = true })
 			Statistics:AddDivider("サーバー統計")
-			Statistics:AddLabel("ゲーム名: <b>Fling Things and People</b>")
+			Statistics:AddLabel("ゲーム名: <b>物や人を飛ばす</b>")
 			Statistics:AddLabel("SpentTime", { Text = "経過時間: 0 秒", DoesWrap = true })
-			Statistics:AddLabel("LabelHi", { Text = "キックされたプレイヤーの数: 0", DoesWrap = true })
+			Statistics:AddLabel("LabelHi", { Text = "キックされたプレイヤー数: 0", DoesWrap = true })
 		end
 
 		tbl12.UpdateEnabledToggleCount = function()
@@ -35206,7 +35212,7 @@ Escape Timer: %*]]
 				if blackHoles ~= v23 then
 					local labelHi = lib.Labels.LabelHi
 					local setText = labelHi.SetText
-					local str5 = ("キックされたプレイヤーの数: <b>%*</b>"):format(blackHoles)
+					local str5 = ("キックされたプレイヤー数s: <b>%*</b>"):format(blackHoles)
 					setText(labelHi, str5)
 					v23 = blackHoles
 				end
@@ -35225,7 +35231,7 @@ Escape Timer: %*]]
 			local Script = tbl15.Home:AddRightGroupbox("Script", "scroll")
 
 			Script:AddButton({
-				Text = "スクリプトをアンロードする",
+				Text = "スクリプトをアンロード",
 				Func = function()
 					lib:Unload()
 				end,
@@ -35252,19 +35258,19 @@ Escape Timer: %*]]
 				DoubleClick = true,
 			})
 
-			Script:AddDivider("Options")
+			Script:AddDivider("オプション")
 
 			Script:AddToggle("AutoRj", {
 				Text = "自動再参加",
-				Tooltip = "キックされたら、すぐに再参加する。",
+				Tooltip = "キックされたら、すぐに再参加する",
 				Callback = function(autoRejoin)
 					tbl8.AutoRejoin = autoRejoin
 				end,
 			})
 
 			Script:AddToggle("RejoinWithAntiLag", {
-				Text = "Anti-Lagを有効にして参加する",
-				Tooltip = "次回のテレポート（サーバー移動や再参加）時にAnti-Lagを予約する",
+				Text = "アンチラグをつけて参加する",
+				Tooltip = "次回のテレポート（サーバー移動や再参加）時にアンチラグを予約する",
 				Default = true,
 				Callback = function(rejoinWithAntiLag)
 					tbl8.RejoinWithAntiLag = rejoinWithAntiLag
@@ -35272,7 +35278,7 @@ Escape Timer: %*]]
 			})
 
 			Script:AddToggle("RejoinWithScript", {
-				Text = "スクリプトをロードして再参加",
+				Text = "スクリプトを実行して参加する",
 				Tooltip = "テレポート（サーバー移動や再参加）の実行後、スクリプトを自動的に実行します。",
 				Callback = function(rejoinWithScript)
 					if not reloadPath and rejoinWithScript then
@@ -35282,7 +35288,7 @@ Escape Timer: %*]]
 							toggles.RejoinWithScript:SetValue(false)
 						end)
 
-						fn18(ローカルリロードは利用できません。このエグゼキュータは readfile および writefile をサポートしている必要があります。")
+						fn18("ローカルリロードは利用できません。このエグゼキュータは readfile および writefile をサポートしている必要があります。")
 						return
 					end
 
@@ -35290,7 +35296,7 @@ Escape Timer: %*]]
 				end,
 			})
 
-			Script:AddDivider("サーバーホップの設定")
+			Script:AddDivider("サーバーホップ設定")
 
 			Script:AddDropdown("ServerHopRegion", {
 				Values = tbl7.ServerHop.RegionNames,
@@ -35307,10 +35313,10 @@ Escape Timer: %*]]
 			Script:AddDropdown("ServerHopSort", {
 				Values = {
 					"最寄りのデータセンター",
-					"最下位のプレイヤー",
-					"最高位のプレイヤー",
-					"最高FPS",
-					"ランダム",
+					"Lowest Players",
+					"Highest Players",
+					"Highest FPS",
+					"Random",
 				},
 				Default = 1,
 				Multi = false,
@@ -35321,7 +35327,7 @@ Escape Timer: %*]]
 			})
 
 			Script:AddSlider("ServerHopMinPlayers", {
-				Text = "最小プレイヤー数",
+				Text = "Minimum Players",
 				Default = 0,
 				Min = 0,
 				Max = Players.MaxPlayers,
@@ -35333,7 +35339,7 @@ Escape Timer: %*]]
 			})
 
 			Script:AddSlider("ServerHopMaxPlayers", {
-				Text = "最大プレイヤー数",
+				Text = "Maximum Players",
 				Default = Players.MaxPlayers,
 				Min = 0,
 				Max = Players.MaxPlayers,
@@ -35344,15 +35350,15 @@ Escape Timer: %*]]
 				end,
 			})
 
-			Script:AddDivider("サーバー移動タイマー")
+			Script:AddDivider("Server-Hop Timer")
 
 			Script:AddSlider("AutoServerHopTime", {
-				Text = "その後、サーバーを移動する",
+				Text = "Server-hop after",
 				Default = 30,
 				Min = 1,
 				Max = 360,
 				Rounding = 0,
-				Suffix = " 秒後",
+				Suffix = " seconds",
 				Compact = true,
 				Callback = function(autoServerHopTime)
 					tbl9.AutoServerHopTime = autoServerHopTime
@@ -35364,8 +35370,8 @@ Escape Timer: %*]]
 			})
 
 			Script:AddToggle("AutoServerHop", {
-				Text = "自動サーバーホップ",
-				Tooltip = "指定した時間が経過すると、自動的にサーバーを移動します。",
+				Text = "Auto Server-Hop",
+				Tooltip = "Automatically server-hops after the selected time",
 				Callback = function(autoServerHop)
 					tbl8.AutoServerHop = autoServerHop
 					tbl12.ScheduleAutoServerHop()
@@ -35374,10 +35380,10 @@ Escape Timer: %*]]
 		end
 
 		do
-			local Values = tbl15.Player:AddLeftGroupbox("価値観", "user")
+			local Values = tbl15.Player:AddLeftGroupbox("Values", "user")
 
 			Values:AddSlider("WalkspeedS", {
-				Text = "歩行速度",
+				Text = "Walk Speed",
 				Default = 16,
 				Min = 5,
 				Max = 1000,
@@ -35387,7 +35393,7 @@ Escape Timer: %*]]
 			})
 
 			Values:AddSlider("JumpPowerS", {
-				Text = "ジャンプ力",
+				Text = "Jump Power",
 				Default = 24,
 				Min = 24,
 				Max = 1000,
@@ -35397,7 +35403,7 @@ Escape Timer: %*]]
 			})
 
 			Values:AddSlider("FlightSpeedS", {
-				Text = "飛行速度",
+				Text = "Flight Speed",
 				Default = 1,
 				Min = 1,
 				Max = 20,
@@ -35407,7 +35413,7 @@ Escape Timer: %*]]
 			})
 
 			Values:AddSlider("SpinS", {
-				Text = "回転速度",
+				Text = "Spin Speed",
 				Default = 15,
 				Min = 5,
 				Max = 1000,
@@ -35418,10 +35424,10 @@ Escape Timer: %*]]
 		end
 
 		do
-			local Character = tbl15.Player:AddLeftGroupbox("キャラクター", "badge")
+			local Character = tbl15.Player:AddLeftGroupbox("Character", "badge")
 
 			Character:AddToggle("FlyT", {
-				Text = "飛ぶ",
+				Text = "Flight",
 				Default = false,
 				Callback = function(flight)
 					tbl8.Flight = flight
@@ -35431,10 +35437,10 @@ Escape Timer: %*]]
 						tbl12.StopFly()
 					end
 				end,
-			}):AddKeyPicker("FlightKey", { Text = "飛ぶ", Mode = "Toggle", NoUI = false, SyncToggleState = true })
+			}):AddKeyPicker("FlightKey", { Text = "Flight", Mode = "Toggle", NoUI = false, SyncToggleState = true })
 
 			Character:AddToggle("WalkspeedT", {
-				Text = "歩行速度",
+				Text = "Walkspeed",
 				Default = false,
 				Callback = function(walkSpeed)
 					tbl8.WalkSpeed = walkSpeed
@@ -35448,19 +35454,19 @@ Escape Timer: %*]]
 						end
 					end
 				end,
-			}):AddKeyPicker("WSKey", { Text = "歩行速度", Mode = "Toggle", NoUI = false, SyncToggleState = true })
+			}):AddKeyPicker("WSKey", { Text = "Walkspeed", Mode = "Toggle", NoUI = false, SyncToggleState = true })
 
 			Character:AddToggle("JumpPowerT", {
-				Text = "ジャンプ力",
+				Text = "Jump Power",
 				Default = false,
 				Callback = function(jumpPower)
 					tbl8.JumpPower = jumpPower
 					tbl12.WakeRuntimeGate("MovementPhysics")
 				end,
-			}):AddKeyPicker("JPKey", { Text = "ジャンプ力", Mode = "Toggle", NoUI = true, SyncToggleState = true })
+			}):AddKeyPicker("JPKey", { Text = "Jump Power", Mode = "Toggle", NoUI = true, SyncToggleState = true })
 
 			Character:AddToggle("SpinT", {
-				Text = "キャラクター回転",
+				Text = "Character Spin",
 				Default = false,
 				Callback = function()
 					local bodyAngularVelocity = Instance.new("BodyAngularVelocity")
@@ -35490,12 +35496,12 @@ Escape Timer: %*]]
 						end
 					end)
 				end,
-			}):AddKeyPicker("CSKey", { Text = "キャラクター回転", Mode = "Toggle", NoUI = true, SyncToggleState = true })
+			}):AddKeyPicker("CSKey", { Text = "Character Spin", Mode = "Toggle", NoUI = true, SyncToggleState = true })
 
 			Character:AddDivider()
 
 			Character:AddToggle("NoclipT", {
-				Text = "ノークリップ",
+				Text = "Noclip",
 				Default = false,
 				Callback = function(noclip)
 					tbl8.Noclip = noclip
@@ -35509,18 +35515,18 @@ Escape Timer: %*]]
 						end
 					end
 				end,
-			}):AddKeyPicker("NCKey", { Text = "ノークリップ", Mode = "Toggle", NoUI = false, SyncToggleState = true })
+			}):AddKeyPicker("NCKey", { Text = "Noclip", Mode = "Toggle", NoUI = false, SyncToggleState = true })
 
 			Character:AddToggle("InfJumpT", {
-				Text = "無限ジャンプ",
+				Text = "Inf Jump",
 				Default = false,
 				Callback = function(infJump)
 					tbl8.InfJump = infJump
 				end,
-			}):AddKeyPicker("IJKey", { Text = "無限ジャンプ", Mode = "Toggle", NoUI = true, SyncToggleState = true })
+			}):AddKeyPicker("IJKey", { Text = "Inf Jump", Mode = "Toggle", NoUI = true, SyncToggleState = true })
 
 			Character:AddToggle("JerkOffT", {
-				Text = "オナニーする",
+				Text = "Jerk Off",
 				Default = false,
 				Callback = function(jerkOff)
 					tbl8.JerkOff = jerkOff
@@ -35562,39 +35568,39 @@ Escape Timer: %*]]
 			Character:AddDivider()
 
 			Character:AddToggle("DesyncT", {
-				Text = "位置の不一致",
+				Text = "Position Desync",
 				Default = false,
-				Tooltip = "基本的には透明状態 (他のプレイヤーには動かずに留まるが、サーバーには影響を与えない)",
+				Tooltip = "Basically invisibility (makes your character stay still for other players, but not for the server)",
 				Disabled = not tbl12.DesyncSupported,
 				Risky = true,
-				DisabledTooltip = "あなたのエクスプロイトはこの機能をサポートしていません",
+				DisabledTooltip = "Your exploit does not support this feature",
 				Callback = tbl12.SetDesync,
 			}):AddKeyPicker("DesyncKey", {
-				Text = "位置の不一致",
+				Text = "Position Desync",
 				Default = nil,
 				Mode = "Toggle",
 				NoUI = false,
 				SyncToggleState = true,
 			})
 
-			Character:AddLabel("100FPS以上出ている場合のみ、これを使用してください！", true)
+			Character:AddLabel("Only use this if you have >= 100FPS!", true)
 		end
 
 		do
-			local Teleporting = tbl15.Player:AddRightGroupbox("テレポート", "house")
+			local Teleporting = tbl15.Player:AddRightGroupbox("Teleporting", "house")
 
 			Teleporting:AddDropdown("TeleportToDropdown", {
 				Values = tbl7.TeleportLocations,
 				Default = 1,
 				Multi = false,
-				Text = "位置",
+				Text = "Location",
 				Callback = function(teleportLocation)
 					tbl9.TeleportLocation = teleportLocation
 				end,
 			})
 
 			Teleporting:AddToggle("MakeSpawnLoc", {
-				Text = "スポーン地点を作成する",
+				Text = "Make Spawn Location",
 				Default = false,
 				Callback = function(arg)
 					if not arg then
@@ -35622,7 +35628,7 @@ Escape Timer: %*]]
 			})
 
 			Teleporting:AddToggle("LoopTPToLoc", {
-				Text = "地点へテレポートをループ",
+				Text = "Loop TP to Location",
 				Default = false,
 				Callback = function(loopTpLocation)
 					tbl8.LoopTpLocation = loopTpLocation
@@ -35641,11 +35647,11 @@ Escape Timer: %*]]
 		end
 
 		do
-			local Players2 = tbl15.Player:AddRightGroupbox("プレイヤー", "users")
-			tbl12.CreatePlayerDropdown(Players2, "テレポートターゲット", tbl7.SelectedTeleportPlayers, false, false)
+			local Players2 = tbl15.Player:AddRightGroupbox("Players", "users")
+			tbl12.CreatePlayerDropdown(Players2, "TeleportTargets", tbl7.SelectedTeleportPlayers, false, false)
 
 			Players2:AddToggle("LoopSpectatePlayer", {
-				Text = "プレイヤーを観戦",
+				Text = "Spectate Player",
 				Default = false,
 				Callback = function()
 					task.spawn(function()
@@ -35670,7 +35676,7 @@ Escape Timer: %*]]
 			}):AddKeyPicker("SpectateKey", { Text = "Spectate Player", Mode = "Toggle", NoUI = true, SyncToggleState = true })
 
 			Players2:AddToggle("LoopTPToPlayer", {
-				Text = "プレイヤーへループテレポート",
+				Text = "Loop TP to Player",
 				Default = false,
 				Callback = function()
 					while toggles.LoopTPToPlayer.Value and task.wait() do
@@ -43376,7 +43382,8 @@ Rejoined: %rejoinedPlayer%, %listCount%]],
 	}
 end
 ]====]
-sources.Bootstrap = [====[
+sources.Bootstrap =
+    [====[
 local sources = ...
 local env = getgenv and getgenv() or _G
 if env.ResonanceRunning or env.ResonanceStarting then
@@ -43439,7 +43446,8 @@ if not ok then
 end
 return result
 ]====]
-sources.Notices = [====[
+sources.Notices =
+    [====[
 Copyright (c) 2026 Project Resonance. All rights reserved.
 
 MIT License
