@@ -35312,11 +35312,11 @@ Escape Timer: %*]]
 
 			Script:AddDropdown("ServerHopSort", {
 				Values = {
-					"最寄りのセ",
-					"Lowest Players",
-					"Highest Players",
-					"Highest FPS",
-					"Random",
+					"最寄りのデータセンター",
+					"最少プレイヤー数",
+					"最大のプレイヤー数",
+					"高いフレームレート",
+					"ランダム",
 				},
 				Default = 1,
 				Multi = false,
@@ -35327,7 +35327,7 @@ Escape Timer: %*]]
 			})
 
 			Script:AddSlider("ServerHopMinPlayers", {
-				Text = "Minimum Players",
+				Text = "最小プレイヤー数",
 				Default = 0,
 				Min = 0,
 				Max = Players.MaxPlayers,
@@ -35339,7 +35339,7 @@ Escape Timer: %*]]
 			})
 
 			Script:AddSlider("ServerHopMaxPlayers", {
-				Text = "Maximum Players",
+				Text = "最大プレイヤー数",
 				Default = Players.MaxPlayers,
 				Min = 0,
 				Max = Players.MaxPlayers,
@@ -35350,15 +35350,15 @@ Escape Timer: %*]]
 				end,
 			})
 
-			Script:AddDivider("Server-Hop Timer")
+			Script:AddDivider("サーバーホップタイマー")
 
 			Script:AddSlider("AutoServerHopTime", {
-				Text = "Server-hop after",
+				Text = "サーバーホップまで",
 				Default = 30,
 				Min = 1,
 				Max = 360,
 				Rounding = 0,
-				Suffix = " seconds",
+				Suffix = " 秒",
 				Compact = true,
 				Callback = function(autoServerHopTime)
 					tbl9.AutoServerHopTime = autoServerHopTime
@@ -35370,8 +35370,8 @@ Escape Timer: %*]]
 			})
 
 			Script:AddToggle("AutoServerHop", {
-				Text = "Auto Server-Hop",
-				Tooltip = "Automatically server-hops after the selected time",
+				Text = "自動サーバーホップ",
+				Tooltip = "選択した時間の後に自動的にサーバーホップします",
 				Callback = function(autoServerHop)
 					tbl8.AutoServerHop = autoServerHop
 					tbl12.ScheduleAutoServerHop()
@@ -35383,7 +35383,7 @@ Escape Timer: %*]]
 			local Values = tbl15.Player:AddLeftGroupbox("Values", "user")
 
 			Values:AddSlider("WalkspeedS", {
-				Text = "Walk Speed",
+				Text = "歩行速度",
 				Default = 16,
 				Min = 5,
 				Max = 1000,
@@ -35393,7 +35393,7 @@ Escape Timer: %*]]
 			})
 
 			Values:AddSlider("JumpPowerS", {
-				Text = "Jump Power",
+				Text = "ジャンプ力",
 				Default = 24,
 				Min = 24,
 				Max = 1000,
@@ -35403,7 +35403,7 @@ Escape Timer: %*]]
 			})
 
 			Values:AddSlider("FlightSpeedS", {
-				Text = "Flight Speed",
+				Text = "飛行速度",
 				Default = 1,
 				Min = 1,
 				Max = 20,
@@ -35413,7 +35413,7 @@ Escape Timer: %*]]
 			})
 
 			Values:AddSlider("SpinS", {
-				Text = "Spin Speed",
+				Text = "回転速度",
 				Default = 15,
 				Min = 5,
 				Max = 1000,
@@ -35427,7 +35427,7 @@ Escape Timer: %*]]
 			local Character = tbl15.Player:AddLeftGroupbox("Character", "badge")
 
 			Character:AddToggle("FlyT", {
-				Text = "Flight",
+				Text = "飛行",
 				Default = false,
 				Callback = function(flight)
 					tbl8.Flight = flight
@@ -35437,10 +35437,10 @@ Escape Timer: %*]]
 						tbl12.StopFly()
 					end
 				end,
-			}):AddKeyPicker("FlightKey", { Text = "Flight", Mode = "Toggle", NoUI = false, SyncToggleState = true })
+			}):AddKeyPicker("FlightKey", { Text = "飛行", Mode = "Toggle", NoUI = false, SyncToggleState = true })
 
 			Character:AddToggle("WalkspeedT", {
-				Text = "Walkspeed",
+				Text = "移動速度",
 				Default = false,
 				Callback = function(walkSpeed)
 					tbl8.WalkSpeed = walkSpeed
@@ -35454,19 +35454,19 @@ Escape Timer: %*]]
 						end
 					end
 				end,
-			}):AddKeyPicker("WSKey", { Text = "Walkspeed", Mode = "Toggle", NoUI = false, SyncToggleState = true })
+			}):AddKeyPicker("WSKey", { Text = "移動速度", Mode = "Toggle", NoUI = false, SyncToggleState = true })
 
 			Character:AddToggle("JumpPowerT", {
-				Text = "Jump Power",
+				Text = "ジャンプパワー",
 				Default = false,
 				Callback = function(jumpPower)
 					tbl8.JumpPower = jumpPower
 					tbl12.WakeRuntimeGate("MovementPhysics")
 				end,
-			}):AddKeyPicker("JPKey", { Text = "Jump Power", Mode = "Toggle", NoUI = true, SyncToggleState = true })
+			}):AddKeyPicker("JPKey", { Text = "ジャンプパワー", Mode = "Toggle", NoUI = true, SyncToggleState = true })
 
 			Character:AddToggle("SpinT", {
-				Text = "Character Spin",
+				Text = "キャラクター回転",
 				Default = false,
 				Callback = function()
 					local bodyAngularVelocity = Instance.new("BodyAngularVelocity")
@@ -35496,12 +35496,12 @@ Escape Timer: %*]]
 						end
 					end)
 				end,
-			}):AddKeyPicker("CSKey", { Text = "Character Spin", Mode = "Toggle", NoUI = true, SyncToggleState = true })
+			}):AddKeyPicker("CSKey", { Text = "キャラクター回転", Mode = "Toggle", NoUI = true, SyncToggleState = true })
 
 			Character:AddDivider()
 
 			Character:AddToggle("NoclipT", {
-				Text = "Noclip",
+				Text = "ノークリップ",
 				Default = false,
 				Callback = function(noclip)
 					tbl8.Noclip = noclip
@@ -35515,18 +35515,18 @@ Escape Timer: %*]]
 						end
 					end
 				end,
-			}):AddKeyPicker("NCKey", { Text = "Noclip", Mode = "Toggle", NoUI = false, SyncToggleState = true })
+			}):AddKeyPicker("NCKey", { Text = "ノークリップ", Mode = "Toggle", NoUI = false, SyncToggleState = true })
 
 			Character:AddToggle("InfJumpT", {
-				Text = "Inf Jump",
+				Text = "無限ジャンプ",
 				Default = false,
 				Callback = function(infJump)
 					tbl8.InfJump = infJump
 				end,
-			}):AddKeyPicker("IJKey", { Text = "Inf Jump", Mode = "Toggle", NoUI = true, SyncToggleState = true })
+			}):AddKeyPicker("IJKey", { Text = "無限ジャンプ", Mode = "Toggle", NoUI = true, SyncToggleState = true })
 
 			Character:AddToggle("JerkOffT", {
-				Text = "Jerk Off",
+				Text = "オナニーする",
 				Default = false,
 				Callback = function(jerkOff)
 					tbl8.JerkOff = jerkOff
@@ -35563,12 +35563,12 @@ Escape Timer: %*]]
 
 					v26:Stop()
 				end,
-			}):AddKeyPicker("JerkOffK", { Text = "Jerk Off", Mode = "Toggle", NoUI = false, SyncToggleState = true })
+			}):AddKeyPicker("JerkOffK", { Text = "オナニーする", Mode = "Toggle", NoUI = false, SyncToggleState = true })
 
 			Character:AddDivider()
 
 			Character:AddToggle("DesyncT", {
-				Text = "Position Desync",
+				Text = "位置の非同期",
 				Default = false,
 				Tooltip = "Basically invisibility (makes your character stay still for other players, but not for the server)",
 				Disabled = not tbl12.DesyncSupported,
@@ -35576,31 +35576,31 @@ Escape Timer: %*]]
 				DisabledTooltip = "Your exploit does not support this feature",
 				Callback = tbl12.SetDesync,
 			}):AddKeyPicker("DesyncKey", {
-				Text = "Position Desync",
+				Text = "位置の非同期",
 				Default = nil,
 				Mode = "Toggle",
 				NoUI = false,
 				SyncToggleState = true,
 			})
 
-			Character:AddLabel("Only use this if you have >= 100FPS!", true)
+			Character:AddLabel("この機能は、100FPS以上の場合のみ使用してください！", true)
 		end
 
 		do
-			local Teleporting = tbl15.Player:AddRightGroupbox("Teleporting", "house")
+			local Teleporting = tbl15.Player:AddRightGroupbox("テレポート", "house")
 
 			Teleporting:AddDropdown("TeleportToDropdown", {
 				Values = tbl7.TeleportLocations,
 				Default = 1,
 				Multi = false,
-				Text = "Location",
+				Text = "場所",
 				Callback = function(teleportLocation)
 					tbl9.TeleportLocation = teleportLocation
 				end,
 			})
 
 			Teleporting:AddToggle("MakeSpawnLoc", {
-				Text = "Make Spawn Location",
+				Text = "スポーン地点を設定",
 				Default = false,
 				Callback = function(arg)
 					if not arg then
@@ -35628,7 +35628,7 @@ Escape Timer: %*]]
 			})
 
 			Teleporting:AddToggle("LoopTPToLoc", {
-				Text = "Loop TP to Location",
+				Text = "ループTPを位置に移動",
 				Default = false,
 				Callback = function(loopTpLocation)
 					tbl8.LoopTpLocation = loopTpLocation
@@ -35647,11 +35647,11 @@ Escape Timer: %*]]
 		end
 
 		do
-			local Players2 = tbl15.Player:AddRightGroupbox("Players", "users")
+			local Players2 = tbl15.Player:AddRightGroupbox("プレイヤー", "users")
 			tbl12.CreatePlayerDropdown(Players2, "TeleportTargets", tbl7.SelectedTeleportPlayers, false, false)
 
 			Players2:AddToggle("LoopSpectatePlayer", {
-				Text = "Spectate Player",
+				Text = "プレイヤーを観戦",
 				Default = false,
 				Callback = function()
 					task.spawn(function()
@@ -35673,7 +35673,7 @@ Escape Timer: %*]]
 						end
 					end)
 				end,
-			}):AddKeyPicker("SpectateKey", { Text = "Spectate Player", Mode = "Toggle", NoUI = true, SyncToggleState = true })
+			}):AddKeyPicker("SpectateKey", { Text = "プレイヤーを観戦", Mode = "Toggle", NoUI = true, SyncToggleState = true })
 
 			Players2:AddToggle("LoopTPToPlayer", {
 				Text = "Loop TP to Player",
