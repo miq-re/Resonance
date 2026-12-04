@@ -31685,38 +31685,42 @@ end
 			})
 		end
 
-		tbl12.CreateApplyButton = function(arg, arg2, arg3, arg4, arg5)
-			local str5
+		
+        tbl12.CreateApplyButton = function(arg, arg2, arg3, arg4, arg5)
+            local str5
 
-			if arg2 then
-				str5 = "Server"
-			else
-				str5 = "Selected"
-			end
+            if arg2 then
+                str5 = "Server"
+            else
+                str5 = "Selected"
+            end
 
-			local processPlayer = arg5 or tbl12.ProcessPlayer
-			local flag12 = processPlayer == tbl12.ProcessPlayer
+            local processPlayer = arg5 or tbl12.ProcessPlayer
+            local flag12 = processPlayer == tbl12.ProcessPlayer
 
-			arg:AddButton({
-				Text = "Apply Method " .. str5,
-				Func = function()
-					task.spawn(function()
-						if arg3 and tbl9.BlobMethod == "Kick" then
-							tbl14.KickTargets(tbl12.GetTargets(arg2, arg4), arg2)
-							return
-						end
+            arg:AddButton({
+                Text = "適用方法：" .. (arg2 and "サーバー" or "選択中"),
+                Func = function()
+                    task.spawn(function()
+                        if arg3 and tbl9.BlobMethod == "Kick" then
+                            tbl14.KickTargets(tbl12.GetTargets(arg2, arg4), arg2)
+                            return
+                        end
 
-						if flag12 and not arg3 and arg2 and tbl7.TargetMethods.Kick and tbl9.KickServerMethod == "Circle + Lag" then
-							tbl12.KickServer(false)
-						end
+                        if flag12 and not arg3 and arg2
+                            and tbl7.TargetMethods.Kick
+                            and tbl9.KickServerMethod == "Circle + Lag" then
+                            tbl12.KickServer(false)
+                        end
 
-						for _, v22 in ipairs(tbl12.GetTargets(arg2, arg4)) do
-							processPlayer(v22, false, arg2, arg3)
-						end
-					end)
-				end,
-			})
-		end
+                        for _, v22 in ipairs(tbl12.GetTargets(arg2, arg4)) do
+                            processPlayer(v22, false, arg2, arg3)
+                        end
+                    end)
+                end,
+            })
+        end
+
 
 		tbl12.AddRainbowToggle = function(arg, arg2, arg3, arg4)
 			local value = nil
@@ -35212,7 +35216,7 @@ Escape Timer: %*]]
 				if blackHoles ~= v23 then
 					local labelHi = lib.Labels.LabelHi
 					local setText = labelHi.SetText
-					local str5 = ("キックされたプレイヤー数s: <b>%*</b>"):format(blackHoles)
+					local str5 = ("キックされたプレイヤー数: <b>%*</b>"):format(blackHoles)
 					setText(labelHi, str5)
 					v23 = blackHoles
 				end
@@ -35314,8 +35318,8 @@ Escape Timer: %*]]
 				Values = {
 					"最寄り",
 					"最少プレイヤー数",
-					"最大のプレイヤー数",
-					"高いフレームレート",
+					"最大プレイヤー数",
+					"高いFPS",
 					"ランダム",
 				},
 				Default = 1,
@@ -35772,10 +35776,10 @@ local tbl16 = {
 				Default = 1,
 				Multi = false,
 				Searchable = true,
-				Text = "Animation to Play",
+				Text = "再生するアニメーション",
 			})
 
-			local AnimS = Animations:AddSlider("AnimS", { Text = "Animation Speed", Default = 1, Min = 0, Max = 100 })
+			local AnimS = Animations:AddSlider("AnimS", { Text = "アニメーションの速度", Default = 1, Min = 0, Max = 100 })
 			local v22 = nil
 			local str5 = "Struggle"
 
@@ -35824,7 +35828,7 @@ local tbl16 = {
 			end
 
 			Animations:AddToggle("AnimationToggle", {
-				Text = "Toggle Animation",
+				Text = "アニメーションの切り替え",
 				Default = false,
 				Callback = function(arg)
 					if not arg then
@@ -35861,10 +35865,10 @@ local tbl16 = {
 	end
 
 	do
-		local Line = tbl15.Combat:AddRightGroupbox("Line", "spline")
+		local Line = tbl15.Combat:AddRightGroupbox("ライン", "spline")
 
 		Line:AddSlider("ExtSpeedSlider", {
-			Text = "Extend speed",
+			Text = "拡張速度",
 			Default = 1,
 			Min = 1,
 			Max = 15,
@@ -35876,7 +35880,7 @@ local tbl16 = {
 		})
 
 		Line:AddToggle("ExtLineToggle", {
-			Text = "Toggle Extend Line",
+			Text = "ライン拡張を切り替える",
 			Default = false,
 			Callback = function(moreLineExtend)
 				tbl8.MoreLineExtend = moreLineExtend
@@ -35886,7 +35890,7 @@ local tbl16 = {
 		Line:AddDivider()
 
 		Line:AddSlider("SupStrengthSlider", {
-			Text = "Strength",
+			Text = "強さ",
 			Default = 400,
 			Min = 300,
 			Max = 5000,
@@ -35898,7 +35902,7 @@ local tbl16 = {
 		})
 
 		Line:AddToggle("SupStrength", {
-			Text = "Super Strength",
+			Text = "スーパーな強さ",
 			Default = false,
 			Callback = function(superStrength)
 				tbl8.SuperStrength = superStrength
@@ -35908,12 +35912,12 @@ local tbl16 = {
 
 	do
 		local v20 = tbl15.Combat:AddRightTabbox("Server Lag")
-		local Lines = v20:AddTab("Lines", "spline")
+		local Lines = v20:AddTab("ライン", "spline")
 
 		Lines:AddToggle("LineLagToggle", {
-			Text = "Line-Lag Server",
+			Text = "ラインラグサーバー",
 			Default = false,
-			DisabledTooltip = "This function is currently being managed by another function.",
+			DisabledTooltip = "この関数は現在別の関数によって管理されています。",
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("LagServer", arg)
 
@@ -35923,7 +35927,7 @@ local tbl16 = {
 				end
 			end,
 		}):AddKeyPicker("LineLagKey", {
-			Text = "Line-Lag Server",
+			Text = "ラインラグサーバー",
 			Default = nil,
 			Mode = "Toggle",
 			NoUI = false,
@@ -35931,7 +35935,7 @@ local tbl16 = {
 		})
 
 		Lines:AddSlider("LineLagSSlider", {
-			Text = "Lag Strength",
+			Text = "ラグの強さ",
 			Default = 11,
 			Min = 1,
 			Max = 11,
@@ -35945,8 +35949,8 @@ local tbl16 = {
 		Lines:AddDivider()
 
 		Lines:AddToggle("CrazyLineToggle", {
-			Text = "Crazy Line",
-			Tooltip = "Spams lines on everybody on the server (you don't see it)",
+			Text = "クレイジーライン",
+			Tooltip = "サーバー上の全員にラインをスパムします（自分には見えません）",
 			Default = false,
 			Callback = function()
 				task.spawn(function()
@@ -35968,7 +35972,7 @@ local tbl16 = {
 		})
 
 		Lines:AddSlider("SoftLagSlider", {
-			Text = "Speed (seconds)",
+			Text = "速度（秒）",
 			Default = 0.04,
 			Min = 0,
 			Max = 0.5,
@@ -35976,10 +35980,10 @@ local tbl16 = {
 			Compact = true,
 		})
 
-		local Packets = v20:AddTab("Packets", "package")
+		local Packets = v20:AddTab("パケット", "package")
 
 		Packets:AddToggle("PacketLagToggle", {
-			Text = "Packet-Lag Server",
+			Text = "パケットラグサーバー",
 			Default = false,
 			Risky = true,
 			Tooltip = "Only use if you know what you're doing!",
@@ -35999,7 +36003,7 @@ local tbl16 = {
 				end)
 			end,
 		}):AddKeyPicker("PacketLagKey", {
-			Text = "Packet-Lag Server",
+			Text = "パケットラグサーバー",
 			Default = nil,
 			Mode = "Toggle",
 			NoUI = false,
@@ -36008,9 +36012,9 @@ local tbl16 = {
 		})
 
 		Packets:AddButton({
-			Text = "Send One Packet",
+			Text = "一つのパケットを送信",
 			Risky = true,
-			Tooltip = "Only use if you know what you're doing!",
+			Tooltip = "危険を伴うため、使用する際は十分に注意してください！",
 			Func = function()
 				local packet = tbl11.Packet
 				if not packet then
@@ -36019,12 +36023,12 @@ local tbl16 = {
 				local n36 = #tbl9.PacketPrefix
 				packet:FireServer(tbl9.PacketPrefix .. string.rep("0", math.floor(tbl9.Packets * 1000000) - n36))
 			end,
-		}):AddKeyPicker("OnePacketKey", { Text = "Packet Once", Default = nil, Mode = "Press", NoUI = true })
+		}):AddKeyPicker("OnePacketKey", { Text = "パケットを一度だけ", Default = nil, Mode = "Press", NoUI = true })
 
 		Packets:AddDivider()
 
 		Packets:AddSlider("PacketLagSlider", {
-			Text = "Packet Size",
+			Text = "パケットサイズ",
 			Default = 0.35,
 			Min = 0.05,
 			Max = 9.8,
@@ -36037,7 +36041,7 @@ local tbl16 = {
 		})
 
 		Packets:AddSlider("PacketLagSlider2", {
-			Text = "Sending Delay",
+			Text = "送信遅延",
 			Default = 0.1,
 			Min = 0,
 			Max = 5,
@@ -36050,32 +36054,32 @@ local tbl16 = {
 		})
 
 		Packets:AddInput("CustomPacketPrefix", {
-			Text = "Custom Prefix",
-			Tooltip = "If exploiters have a packet detector, this prefix will show up for them if the detector shows the text",
+			Text = "カスタムプレフィックス",
+			Tooltip = "もしエクスプロイターがパケット検出器を持っている場合、このプレフィックスは検出器がテキストを表示するときに彼らに表示されます。",
 			ClearTextOnFocus = false,
 			Callback = function(arg)
 				tbl9.PacketPrefix = tostring(arg)
 			end,
 		})
 
-		local Lobotomy = v20:AddTab("Lobotomy", "flask-conical")
+		local Lobotomy = v20:AddTab("ロボトミー", "flask-conical")
 		local v21 = nil
 
 		v21 = Lobotomy:AddButton({
-			Text = "Break Server (Lobotomy)",
-			Tooltip = "This requires GUCCI Anti-Grab to be on! Breaks the server's grabs, casinos, etc.",
+			Text = "サーバーを壊す (ロボトミー)",
+			Tooltip = "GUCCI Anti-Grabをオンにする必要があります！サーバーのグラブやカジノなどを無効にします。",
 			Func = function()
 				if not tbl8.GucciAntiGrab then
-					return fn18("Turn on GUCCI Anti-Grab in the Shield Tab for this to work!", "Lobotomy")
+					return fn18("GUCCI Anti-Grabを機能させるには、シールドタブでオンにしてください！", "ロボトミー")
 				end
 				local v22, v23, v24 = tbl12.Char()
 				if not v23 or not v24 or v24.Health == 0 then
-					return fn18("Can't do lobotomy because of your character being unavailable!", "Lobotomy")
+					return fn18("キャラクターが利用できないため、ロボトミーを実行できません！", "ロボトミー")
 				end
 				local loboStrength = tbl9.LoboStrength
 				v21:SetDisabled(true)
 				toggles.GucciAntiGrab:SetDisabled(true)
-				fn18("This will take some time, please wait...", "Lobotomy")
+				fn18("しばらくお待ちください...", "ロボトミー")
 
 				for i = 0, loboStrength * 45 do
 					if i % 5 == 0 then
@@ -36090,7 +36094,7 @@ local tbl16 = {
 				v24.Sit = true
 				task.wait(0.1)
 				v24.Sit = false
-				fn18("Lobotomy has been done! Now you can't spawn anything, and when you grab someone, they get frozen in animation! Keep in mind that if you die, it will stop.", "Lobotomy")
+				fn18("ロボトミーが完了しました！これ以降は何かをスポーンできなくなり、誰かを掴むとアニメーションで凍結されます！死亡すると停止することに注意してください。", "ロボトミー")
 				v21:SetDisabled(false)
 			end,
 		})
@@ -36098,7 +36102,7 @@ local tbl16 = {
 		Lobotomy:AddDivider()
 
 		Lobotomy:AddSlider("LoboStrengthSl", {
-			Text = "Length",
+			Text = "長さ",
 			Default = 500,
 			Min = 450,
 			Max = 1500,
@@ -36115,31 +36119,31 @@ local tbl16 = {
 
 		Grabs:AddDropdown("GrabsDropdown", {
 			Values = {
-				"Invisible",
-				"Kill",
-				"Void",
-				"Kick",
-				"Spin",
-				"Fling",
-				"Teleport to Spawn",
-				"Unstick",
-				"Ragdoll",
-				"Massless",
-				"Infinite",
-				"Noclip",
+				"不可視",
+				"殺す",
+				"無効",
+				"キック",
+				"回転",
+				"フリング",
+				"スポーンにテレポート",
+				"解除",
+				"ラグドール",
+				"質量なし",
+				"無限",
+				"ノークリップ",
 			},
 			Multi = true,
 			AllowNull = true,
 			Searchable = true,
 			Text = "Grabs",
-			Tooltip = "What will you do to the things that you grab with a line",
+			Tooltip = "取得したものに対して何をしますか？",
 			Callback = function(grabs)
 				tbl7.Grabs = grabs
 			end,
 		})
 
 		Grabs:AddToggle("ToggleGrabs", {
-			Text = "Toggle Grabs",
+			Text = "グラブの切り替え",
 			Default = false,
 			Callback = function(grab)
 				tbl8.Grab = grab
@@ -36151,13 +36155,13 @@ local tbl16 = {
 		v20:AddDivider()
 
 		v20:AddDropdown("UnstickGrabDD", {
-			Values = { "All Toys Near", "Only Sticked" },
+			Values = { "すべてのおもちゃの近く", "のみ固定" },
 			Default = 1,
 			AllowNull = false,
 			Multi = false,
 			Searchable = true,
 			Text = "Unstick Grab",
-			Tooltip = "What toys to unstick from the player",
+			Tooltip = "プレイヤーから外すべきおもちゃ",
 			Callback = function(unstickGrab)
 				tbl9.UnstickGrab = unstickGrab
 			end,
@@ -36165,38 +36169,38 @@ local tbl16 = {
 	end
 
 	do
-		local Auras = tbl15.Combat:AddLeftGroupbox("Auras", "salad")
+		local Auras = tbl15.Combat:AddLeftGroupbox("オーラ", "salad")
 
 		Auras:AddDropdown("AurasDropdown", {
 			Values = {
-				"Kill",
+				"殺す",
 				"Void",
-				"Kick [Slow]",
-				"Fling",
-				"Sky",
-				"Delete Limbs",
-				"Teleport to Spawn",
-				"Grab",
-				"Anchor",
-				"Unstick",
-				"Ragdoll",
-				"Banana Ragdoll",
-				"Blob-Grab",
+				"キック [スロー]",
+				"フリング",
+				"空",
+				"手足を削除",
+				"スポーンにテレポート",
+				"つかむ",
+				"アンカー",
+				"解除",
+				"ラグドール",
+				"バナナラグドール",
+				"Blob-キャッチ",
 				"Blob-Kill",
-				"Blob-Kick",
+				"Blob-キック",
 			},
 			Multi = true,
 			AllowNull = true,
 			Searchable = true,
-			Text = "Auras",
-			Tooltip = "What will you do to the PLAYERS that are near you at the selected distance",
+			Text = "オーラ",
+			Tooltip = "選択した距離内にいるプレイヤーに対して何をしますか",
 			Callback = function(auras)
 				tbl7.Auras = auras
 			end,
 		})
 
 		Auras:AddSlider("AuraSlider", {
-			Text = "Aura Distance",
+			Text = "オーラ距離",
 			Default = 25,
 			Min = 5,
 			Max = 31,
@@ -36209,7 +36213,7 @@ local tbl16 = {
 		})
 
 		Auras:AddToggle("ToggleAuras", {
-			Text = "Toggle Auras",
+			Text = "オーラをトグル",
 			Default = false,
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("Aura", arg)
@@ -36218,7 +36222,7 @@ local tbl16 = {
 		})
 
 		Auras:AddToggle("AuraVisualizer", {
-			Text = "Show Aura Radius",
+			Text = "オーラの範囲を表示する",
 			Default = false,
 			Callback = function(auraVisualizer)
 				tbl8.AuraVisualizer = auraVisualizer
@@ -36226,7 +36230,7 @@ local tbl16 = {
 			end,
 		}):AddColorPicker("AuraVisualColor", {
 			Default = tbl7.AuraVisualSettings.AuraColor,
-			Title = "Aura Color",
+			Title = "オーラの色",
 			Callback = function(auraColor)
 				tbl7.AuraVisualSettings.AuraColor = auraColor
 				tbl12.UpdateAuraVisualSettings()
@@ -36234,7 +36238,7 @@ local tbl16 = {
 		})
 
 		Auras:AddToggle("ExcludeT", {
-			Text = "Exclude Targets",
+			Text = "対象を除外",
 			Default = true,
 			Callback = function(excludeTarget)
 				tbl8.ExcludeTarget = excludeTarget
@@ -36243,15 +36247,15 @@ local tbl16 = {
 
 		local v20 = Auras:AddDependencyBox()
 		v20:SetupDependencies({ { options.AurasDropdown, "Delete Limbs" } })
-		v20:AddDivider("Delete Limb Settings")
+		v20:AddDivider("肢の設定")
 
 		v20:AddDropdown("BLAuraDropdown", {
-			Values = { "Legs", "Arms", "All" },
+			Values = { "脚", "腕", "すべて" },
 			Default = 3,
 			Multi = false,
 			Searchable = true,
-			Text = "Limbs to delete",
-			Tooltip = "What limbs will you delete in the delete limbs aura",
+			Text = "削除する肢",
+			Tooltip = "削除する肢のオーラでは、どの肢を削除しますか？",
 			Callback = function(targetedLimbAura)
 				tbl9.TargetedLimbAura = targetedLimbAura
 			end,
@@ -36259,15 +36263,15 @@ local tbl16 = {
 	end
 
 	do
-		local v20 = tbl15.Combat:AddLeftGroupbox("Toy Auras", "shapes")
+		local v20 = tbl15.Combat:AddLeftGroupbox("おもちゃオーラ", "shapes")
 
 		v20:AddDropdown("TAurasDropdown", {
-			Values = { "Destroy", "Fling", "Teleport to Spawn", "Bounce", "Anchor" },
+			Values = { "破壊", "フリング", "スポーンにテレポート", "バウンス", "アンカー" },
 			Multi = true,
 			AllowNull = true,
 			Searchable = true,
-			Text = "Auras",
-			Tooltip = "What will you do to the TOYS that are near you",
+			Text = "オーラ",
+			Tooltip = "あなたの近くにあるおもちゃに何をしますか",
 			Callback = function(toyAuras)
 				tbl7.ToyAuras = toyAuras
 				tbl12.WakeRuntimeGate("ToyAuraEffects")
@@ -36275,7 +36279,7 @@ local tbl16 = {
 		})
 
 		v20:AddSlider("ToyAuraDistance", {
-			Text = "Aura Distance",
+			Text = "オーラ距離",
 			Default = tbl9.ToyAuraDistance,
 			Min = 5,
 			Max = 31,
@@ -36288,7 +36292,7 @@ local tbl16 = {
 		})
 
 		v20:AddToggle("ToggleTAuras", {
-			Text = "Toggle Toy Auras",
+			Text = "おもちゃのオーラをトグル",
 			Default = false,
 			Callback = function(toyAuras)
 				tbl8.ToyAuras = toyAuras
@@ -36298,7 +36302,7 @@ local tbl16 = {
 		})
 
 		v20:AddToggle("ToyAuraVisualizer", {
-			Text = "Show Toy Aura Radius",
+			Text = "おもちゃのオーラの範囲を表示する",
 			Default = false,
 			Callback = function(toyAuraVisualizer)
 				tbl8.ToyAuraVisualizer = toyAuraVisualizer
@@ -36318,7 +36322,7 @@ local tbl16 = {
 		local Antis = tbl15.Invincibility:AddLeftGroupbox("Antis", "brick-wall-shield")
 
 		Antis:AddToggle("AntiGrab", {
-			Text = "Anti Grab",
+			Text = "アンチグラブ",
 			Default = false,
 			Tooltip = "The most default anti-grab",
 			Callback = function(antiGrab)
@@ -36328,14 +36332,14 @@ local tbl16 = {
 		})
 
 		Antis:AddToggle("GucciAntiGrab", {
-			Text = "[GUCCI] Anti Grab",
+			Text = "[グッチ] アンチグラブ",
 			Default = false,
 			Tooltip = "Can't be touched.",
 			Callback = function(arg)
 				tbl12.SetGucciAntiGrab(arg)
 			end,
 		}):AddKeyPicker("GucciK", {
-			Text = "[GUCCI] Anti Grab",
+			Text = "[グッチ] アンチグラブ",
 			Default = nil,
 			Mode = "Toggle",
 			NoUI = false,
@@ -36343,23 +36347,23 @@ local tbl16 = {
 		})
 
 		Antis:AddToggle("AntiBlobman", {
-			Text = "Anti Blobman",
+			Text = "アンチブロブマン",
 			Default = false,
-			Tooltip = "People can't grab you using Blobman",
+			Tooltip = "Blobmanを使ってあなたを掴むことはできません。",
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("AntiBlobman", arg)
 			end,
 		})
 
 		Antis:AddToggle("AntiInputLag", {
-			Text = "Anti Network Ownership",
+			Text = "アンチネットワーク所有権の無効化",
 			Default = false,
-			Tooltip = "Anti Blob-kill, etc.",
+			Tooltip = "アンチブロブキルなど。",
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("AntiInputLag", arg)
 			end,
 		}):AddKeyPicker("AntiNetK", {
-			Text = "Anti Network Ownership",
+			Text = "アンチネットワーク所有権",
 			Default = nil,
 			Mode = "Toggle",
 			NoUI = false,
@@ -36367,36 +36371,36 @@ local tbl16 = {
 		})
 
 		Antis:AddToggle("AntiExplosion", {
-			Text = "Anti Explosion",
+			Text = "アンチ爆発",
 			Default = false,
-			Tooltip = "Makes you not able to be exploded",
+			Tooltip = "爆発に巻き込まれなくなります",
 			Callback = function(antiExplosion)
 				tbl8.AntiExplosion = antiExplosion
 			end,
 		})
 
 		Antis:AddToggle("AntiBurn", {
-			Text = "Anti Burn",
+			Text = "アンチバーン",
 			Default = false,
-			Tooltip = "Makes you not able to be burnt",
+			Tooltip = "燃やされないようになります",
 			Callback = function(antiBurn)
 				tbl8.AntiBurn = antiBurn
 			end,
 		})
 
 		Antis:AddToggle("AntiVoid", {
-			Text = "Anti Void",
+			Text = "アンチ奈落",
 			Default = false,
-			Tooltip = "Teleports you up if you go far down into the void",
+			Tooltip = "奈落に落ちると上にテレポートします",
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("AntiVoid", arg)
 			end,
 		})
 
 		Antis:AddToggle("AntiKick", {
-			Text = "Anti Kick",
+			Text = "アンチキック",
 			Default = false,
-			Tooltip = "Default shuriken anti-kick",
+			Tooltip = "デフォルトの手裏剣アンチキック",
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("AntiKick", arg)
 				tbl12.WakeRuntimeGate("PCLDTracking")
@@ -36404,18 +36408,18 @@ local tbl16 = {
 		})
 
 		Antis:AddToggle("AntiKick2", {
-			Text = "[Break PCLD] Anti Kick",
+			Text = "[PCLDを壊す] アンチキック",
 			Default = false,
-			Tooltip = "Unable to get kicked at all",
+			Tooltip = "全くキックされない",
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("AntiKick2", arg)
 			end,
 		})
 
 		Antis:AddToggle("AntiSticky", {
-			Text = "Anti Sticky",
+			Text = "アンチスティッキー",
 			Default = false,
-			Tooltip = "Protects your character from sticky toys",
+			Tooltip = "あなたのキャラクターをスティッキーなおもちゃから守ります。",
 			Callback = function(antiSticky)
 				tbl8.AntiSticky = antiSticky
 
@@ -36452,9 +36456,9 @@ local tbl16 = {
 		})
 
 		Antis:AddToggle("AntiSnowball", {
-			Text = "Anti Snowball",
+			Text = "アンチスノーボール",
 			Default = false,
-			Tooltip = "Prevents you from getting snowballed",
+			Tooltip = "雪玉に巻き込まれるのを防ぎます",
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("AntiSnowball", arg)
 
@@ -36469,18 +36473,18 @@ local tbl16 = {
 		})
 
 		Antis:AddToggle("AntiBanana", {
-			Text = "Anti Banana",
+			Text = "アンチバナナ",
 			Default = false,
-			Tooltip = "Bananas won't touch you",
+			Tooltip = "バナナが君に触れないようにする",
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("AntiBanana", arg)
 			end,
 		})
 
 		Antis:AddToggle("AntiPaint", {
-			Text = "Anti Paint",
+			Text = "アンチペイント",
 			Default = false,
-			Tooltip = "You won't get painted",
+			Tooltip = "ペイントされることはありません",
 			Callback = function(antiPaint)
 				tbl8.AntiPaint = antiPaint
 
@@ -36524,9 +36528,9 @@ local tbl16 = {
 		})
 
 		Antis:AddToggle("AntiPoison", {
-			Text = "Anti Poison",
+			Text = "アンチポイズン",
 			Default = false,
-			Tooltip = "Poison parts won't kill you",
+			Tooltip = "毒のパーツがあなたを殺さなくなります",
 			Callback = function(arg)
 				local hole = map:FindFirstChild("Hole")
 				local poisonBigHole = hole and hole:FindFirstChild("PoisonBigHole")
@@ -36550,9 +36554,9 @@ local tbl16 = {
 		})
 
 		Antis:AddToggle("AntiLag", {
-			Text = "Anti Lag",
+			Text = "アンチラグ",
 			Default = false,
-			Tooltip = "Anti Line-Lag & Sticky-Lag",
+			Tooltip = "アンチラインラグ & スティッキーラグ",
 			Callback = function(arg)
 				local enabled = not arg
 				if enabled and tbl7.LookFigures.Enabled then
@@ -36586,18 +36590,18 @@ local tbl16 = {
 		}):AddKeyPicker("AntiLagK", { Text = "Anti Lag", Default = nil, Mode = "Toggle", NoUI = false, SyncToggleState = true })
 
 		Antis:AddToggle("AutoAntiLag", {
-			Text = "Auto Anti Lag",
+			Text = "自動アンチラグ",
 			Default = true,
-			Tooltip = "Enables anti-lag for you if too low fps",
+			Tooltip = "低いフレームレートの場合に自動的にアンチラグを有効にします。",
 			Callback = function(autoAntiLag)
 				tbl8.AutoAntiLag = autoAntiLag
 			end,
 		})
 
 		Antis:AddToggle("AntiInvis", {
-			Text = "Anti Invis",
+			Text = "アンチ透明化",
 			Default = false,
-			Tooltip = "Makes any invisible players visible",
+			Tooltip = "透明なプレイヤーを可視化します",
 			Callback = function()
 				task.spawn(function()
 					while toggles.AntiInvis and toggles.AntiInvis.Value do
@@ -36627,18 +36631,18 @@ local tbl16 = {
 		})
 
 		Antis:AddToggle("AutoReset", {
-			Text = "Auto Reset",
+			Text = "自動リセット",
 			Default = true,
-			Tooltip = "Checks for kick frame and resets when needed",
+			Tooltip = "キックフレームをチェックし、必要に応じてリセットします",
 			Callback = function(autoReset)
 				tbl8.AutoReset = autoReset
 			end,
 		})
 
 		Antis:AddToggle("LoopTP", {
-			Text = "Loop TP",
+			Text = "ループテレポート",
 			Default = false,
-			Tooltip = "Teleports you infinitely so you're unable to be grabbed",
+			Tooltip = "無限にテレポートするため、捕まることができません。",
 			Callback = function(loopTP)
 				tbl8.LoopTP = loopTP
 
@@ -36677,10 +36681,10 @@ local tbl16 = {
 		local Miscellaneous = tbl15.Invincibility:AddRightGroupbox("Miscellaneous", "bolt")
 
 		Miscellaneous:AddToggle("DisblVoid", {
-			Text = "Disable Void",
+			Text = "奈落を無効化",
 			Default = true,
-			Tooltip = "Makes you not get killed in void",
-			DisabledTooltip = "This function is currently being managed by another function.",
+			Tooltip = "void で死ぬことを防ぎます",
+			DisabledTooltip = "この関数は現在別の関数によって管理されています。",
 			Callback = function(destroyVoid)
 				tbl8.DestroyVoid = destroyVoid
 
@@ -36693,9 +36697,9 @@ local tbl16 = {
 		})
 
 		Miscellaneous:AddToggle("WaterWalk", {
-			Text = "Water Walk",
+			Text = "水を歩く",
 			Default = false,
-			Tooltip = "Walk on water",
+			Tooltip = "水の上を歩く",
 			Callback = function(arg)
 				for _, child in pairs(alwaysHereTweenedObjects.Ocean.Object.ObjectModel:GetChildren()) do
 					local tbl16 = tbl7.WaterPartStates[child]
@@ -36732,7 +36736,7 @@ local tbl16 = {
 		})
 
 		Miscellaneous:AddToggle("DeleteBarriers", {
-			Text = "Noclip Barrier",
+			Text = "ノークリップバリア",
 			Default = false,
 			Callback = function(arg)
 				local plots = workspace:FindFirstChild("Plots")
@@ -36755,7 +36759,7 @@ local tbl16 = {
 		})
 
 		Miscellaneous:AddToggle("OtherInvCollisions", {
-			Text = "Anti-Fling [Objects Noclip]",
+			Text = "アンチフライング [ものをノークリップ]",
 			Default = false,
 			Callback = function(arg)
 				if arg then
@@ -36784,13 +36788,13 @@ local tbl16 = {
 			end,
 		})
 
-		local LastGrabbedLabel = Miscellaneous:AddLabel("LastGrabbedLabel", { Text = "Last person who grabbed you: nobody", DoesWrap = true })
+		local LastGrabbedLabel = Miscellaneous:AddLabel("LastGrabbedLabel", { Text = "最後にあなたを掴んだ人: 誰もいません", DoesWrap = true })
 
 		tbl12.UpdateLastGrabbedLabel = function()
 			LastGrabbedLabel:SetVisible(tbl9.WhoGrabbed ~= nil)
 
 			if tbl9.WhoGrabbed then
-				LastGrabbedLabel:SetText("Last person who grabbed you: " .. tbl9.WhoGrabbed)
+				LastGrabbedLabel:SetText("最後にあなたを掴んだ人: " .. tbl9.WhoGrabbed)
 			end
 		end
 	end
@@ -36798,23 +36802,23 @@ local tbl16 = {
 	tbl12.UpdateLastGrabbedLabel()
 
 	do
-		local v20 = tbl15.Invincibility:AddLeftGroupbox("Counter-attack", "airplay")
+		local v20 = tbl15.Invincibility:AddLeftGroupbox("カウンター攻撃", "airplay")
 
 		v20:AddDropdown("CADropdown", {
-			Values = { "Grab", "Kill", "Void", "Delete Limbs", "Fling", "Teleport to Spawn", "Anchor" },
+			Values = { "つかむ", "殺す", "無効", "肢を削除", "フリング", "スポーンにテレポート", "アンカー" },
 			Default = "Kill",
 			Multi = false,
-			Text = "Consequences",
-			Tooltip = "What will you do when someone touches you and you have Counter-attack on",
+			Text = "結果",
+			Tooltip = "誰かがあなたに触れたとき、カウンターアタックが発動する場合、あなたはどうしますか？",
 			Callback = function(counterMethod)
 				tbl9.CounterMethod = counterMethod
 			end,
 		})
 
 		v20:AddToggle("CAToggle", {
-			Text = "Counter Attack",
+			Text = "カウンター攻撃",
 			Default = false,
-			Tooltip = "People who touch you will have the selected consequences",
+			Tooltip = "誰かがあなたに触れたとき、選択した結果が適用されます",
 			Callback = function(counterAttack)
 				tbl8.CounterAttack = counterAttack
 			end,
@@ -36822,15 +36826,15 @@ local tbl16 = {
 
 		local v21 = v20:AddDependencyBox()
 		v21:SetupDependencies({ { options.CADropdown, "Delete Limbs" } })
-		v21:AddDivider("Delete Limb Settings")
+		v21:AddDivider("肢の削除設定")
 
 		v21:AddDropdown("deleteLimbsCounterBoxDropdown", {
-			Values = { "Legs", "Arms", "All" },
+			Values = { "脚部", "腕部", "すべて" },
 			Default = 3,
 			Multi = false,
 			Searchable = true,
-			Text = "Limbs to delete",
-			Tooltip = "What limbs will you delete",
+			Text = "削除する肢",
+			Tooltip = "どの肢を削除しますか",
 			Callback = function(targetedLimbCA)
 				tbl9.TargetedLimbCA = targetedLimbCA
 			end,
@@ -36838,10 +36842,10 @@ local tbl16 = {
 	end
 
 	do
-		local Config = tbl15.Invincibility:AddRightGroupbox("Config", "settings")
+		local Config = tbl15.Invincibility:AddRightGroupbox("コンフィグ", "settings")
 
 		Config:AddSlider("AntiLagSens", {
-			Text = "Auto Anti-Lag Sensitivity",
+			Text = "自動アンチラグ感度",
 			Default = 3,
 			Min = 1,
 			Max = 20,
@@ -36851,36 +36855,36 @@ local tbl16 = {
 			end,
 		})
 
-		Config:AddDivider("Auto Reset")
+		Config:AddDivider("自動リセット")
 
 		Config:AddToggle("AutoLeave", {
-			Text = "Auto Leave",
+			Text = "自動退室",
 			Default = true,
-			Tooltip = "Leaves after four detected kick flags instead of continuing to reset",
+			Tooltip = "四回のキックフラグが検出された後に退室し、リセットを続けるのではありません。",
 			Callback = function(autoLeave)
 				tbl8.AutoLeave = autoLeave
 			end,
 		})
 
-		Config:AddDivider("Anti-Grabs")
+		Config:AddDivider("アンチグラブ")
 
 		Config:AddDropdown("AGTDropdown", {
-			Values = { "Normal", "No Ragdoll", "Anti-Kill", "Escapes Anything, but buggy" },
+			Values = { "ノーマル", "ノーラグドール", "アンチキル", "何でも逃がすが、バグがある" },
 			Default = 1,
 			Multi = false,
-			Text = "Anti-Grab Type",
-			Tooltip = "Type of default Anti-Grab",
+			Text = "アンチグラブタイプ",
+			Tooltip = "デフォルトのアンチグラブタイプ",
 			Callback = function(agType)
 				tbl9.AGType = agType
 			end,
 		})
 
 		Config:AddDropdown("GTDropdown", {
-			Values = { "Blobman", "Tractor [Invisible]", "Train [Invisible]", "Sleigh [Invisible]" },
+			Values = { "ブロブマン", "トラクター [非表示]", "トレイン [非表示]", "そり [非表示]" },
 			Default = 1,
 			Multi = false,
-			Text = "GUCCI Type",
-			Tooltip = "What vehicle will you sit on during Gucci Anti Grab",
+			Text = "グッチタイプ",
+			Tooltip = "どの車両に乗りますか、グッチ・アンチグラブ中に",
 			Callback = function(arg)
 				if arg == "Blobman" then
 					tbl9.GucciType = "CreatureBlobman"
@@ -36894,51 +36898,53 @@ local tbl16 = {
 			end,
 		})
 
-		Config:AddDivider("Anti Net-Owner")
+		Config:AddDivider("アンチネットオーナー")
 
 		Config:AddDropdown("AITDropdown", {
-			Values = {
-				"FoodHamburger",
-				"InstrumentDrumBongos",
-				"InstrumentBrassTrumpet",
-				"InstrumentBrassBugle",
-				"InstrumentVoiceMicrophone",
-				"InstrumentWoodwindOcarina",
-				"InstrumentGuitarUkulele",
-				"InstrumentGuitarLyre",
-				"InstrumentGuitarBanjo",
-				"InstrumentGuitarAcoustic",
-				"CupMugBrown",
-				"CupMugWhite",
-				"FoodBanana",
-				"FoodBread",
-				"FoodBroccoli",
-				"FoodCakePink",
-				"FoodCoconut",
-				"FoodDippyEgg",
-				"FoodDonut",
-				"FoodFrenchFries",
-				"FoodHotdog",
-				"FoodMayonnaise",
-				"FoodMeatStick",
-				"FoodMushroomPoison",
-				"FoodPizzaCheese",
-				"FoodPizzaPepperoni",
-				"FoodSodaCan",
-				"PoopPile",
-				"PoopPileSparkle",
-			},
+			
+            Values = {
+                "ハンバーガー",
+                "楽器：ドラム（ボンゴ）",
+                "楽器：金管楽器：トランペット",
+                "楽器：金管楽器：ビューグル",
+                "楽器：ボーカル、マイク",
+                "楽器：木管楽器：オカリナ",
+                "楽器：ギター、ウクレレ",
+                "楽器：ギター、ライアー",
+                "楽器：ギター、バンジョー",
+                "楽器：ギター、アコースティック",
+                "カップ：マグ（ブラウン）",
+                "カップ：マグ（白）",
+                "食べ物：バナナ",
+                "食べ物：パン",
+                "食べ物：ブロッコリー",
+                "食べ物：ケーキ、ピンク",
+                "食べ物：ココナッツ",
+                "食べ物：ディッピー、エッグ",
+                "食べ物：ドーナツ",
+                "食べ物：フライドポテト",
+                "食べ物：ホットドッグ",
+                "食べ物：マヨネーズ",
+                "食べ物：肉の串焼き",
+                "食べ物：キノコ、毒",
+                "食べ物：ピザ、チーズ",
+                "食べ物：ピザ、ペパロニ",
+                "食べ物：ソーダ缶",
+                "うんちの山",
+                "うんちの山：キラキラ",
+            },
+
 			Default = 1,
 			Multi = false,
-			Text = "Type",
-			Tooltip = "What interactable item will you use when doing anti-Net Owner",
+			Text = "タイプ",
+			Tooltip = "どのインタラクティブアイテムを使用して、アンチネットオーナーを行いますか？",
 			Callback = function(antiInputType)
 				tbl9.AntiInputType = antiInputType
 			end,
 		})
 
 		Config:AddSlider("AntiInpLagDel", {
-			Text = "Grab & Drop Delay",
+			Text = "取得およびドロップの遅延",
 			Default = 0.05,
 			Min = 0,
 			Max = 0.3,
@@ -36949,10 +36955,10 @@ local tbl16 = {
 			end,
 		})
 
-		Config:AddLabel("Below 0.05 can cause high ping")
+		Config:AddLabel("0.05未満は高いピングを引き起こす可能性があります")
 
 		Config:AddSlider("ItemTransAK", {
-			Text = "Item Transparency",
+			Text = "アイテムの透明度",
 			Default = tbl9.AILTransparency,
 			Min = 0,
 			Max = 1,
@@ -36962,11 +36968,11 @@ local tbl16 = {
 			end,
 		})
 
-		Config:AddDivider("Anti-Kick")
+		Config:AddDivider("アンチキック")
 		local antiKickSettings = tbl7.AntiKickSettings
 
 		local AntiKickHL = Config:AddToggle("AntiKickHL", {
-			Text = "Highlight",
+			Text = "ハイライト",
 			Default = antiKickSettings.Highlight,
 			Tooltip = "Highlights the shuriken",
 			Callback = function(highlight)
@@ -36976,7 +36982,7 @@ local tbl16 = {
 
 		AntiKickHL:AddColorPicker("AKFill", {
 			Default = antiKickSettings.HighlightFill,
-			Title = "Fill Color",
+			Title = "塗りつぶしの色",
 			Callback = function(highlightFill)
 				antiKickSettings.HighlightFill = highlightFill
 			end,
@@ -36984,17 +36990,17 @@ local tbl16 = {
 
 		AntiKickHL:AddColorPicker("AKOutline", {
 			Default = antiKickSettings.HighlightOutl,
-			Title = "Outline Color",
+			Title = "アウトラインカラー",
 			Callback = function(highlightOutl)
 				antiKickSettings.HighlightOutl = highlightOutl
 			end,
 		})
 
-		tbl12.AddRainbowToggle(Config, "RGBAKFill", "RGB Fill", "AKFill")
-		tbl12.AddRainbowToggle(Config, "RGBAKOutline", "RGB Outline", "AKOutline")
+		tbl12.AddRainbowToggle(Config, "RGBAKFill", "RGB 塗りつぶし", "AKFill")
+		tbl12.AddRainbowToggle(Config, "RGBAKOutline", "RGB アウトライン", "AKOutline")
 
 		Config:AddSlider("FillTransAK", {
-			Text = "Fill Transparency",
+			Text = "塗りつぶしの透明度",
 			Default = antiKickSettings.HighlightFT,
 			Min = 0,
 			Max = 1,
@@ -37005,7 +37011,7 @@ local tbl16 = {
 		})
 
 		Config:AddSlider("OutlTransAK", {
-			Text = "Outline Transparency",
+			Text = "アウトラインの透明度",
 			Default = antiKickSettings.HighlightOT,
 			Min = 0,
 			Max = 1,
@@ -37016,7 +37022,7 @@ local tbl16 = {
 		})
 
 		Config:AddSlider("ShurTransAK", {
-			Text = "Shuriken Transparency",
+			Text = "手裏剣の透明度",
 			Default = antiKickSettings.Transparency,
 			Min = 0,
 			Max = 1,
@@ -37029,11 +37035,11 @@ local tbl16 = {
 
 	do
 		local selectedPlayers = tbl7.SelectedPlayers
-		tbl12.CreatePlayerDropdown(tbl15.Target:AddLeftGroupbox("Target", "circle-user-round"), "Target", selectedPlayers)
+		tbl12.CreatePlayerDropdown(tbl15.Target:AddLeftGroupbox("ターゲット", "circle-user-round"), "Target", selectedPlayers)
 	end
 
 	do
-		local Apply = tbl15.Target:AddLeftGroupbox("Apply", "dock")
+		local Apply = tbl15.Target:AddLeftGroupbox("適用", "dock")
 		tbl12.CreateLoopToggle(Apply, "LoopApplyMethodTSel", "LoopApplyMethodT", false, false, tbl7.SelectedPlayers)
 		tbl12.CreateLoopToggle(Apply, "LoopApplyMethodTServ", "LoopApplyMethodTServer", true, false, tbl7.SelectedPlayers)
 		tbl12.CreateApplyButton(Apply, false, false, tbl7.SelectedPlayers)
