@@ -34987,7 +34987,7 @@ Escape Timer: %*]]
 
 		v19 = lib:CreateWindow({
 			Title = "<b>Resonance</b>",
-			Footer = ("<b>Project Resonance %* | FTAP</b>"):format("v2.10"),
+			Footer = ("<b>プロジェクト レゾナンス %* | 物や人を飛ばす</b>"):format("v2.10"),
 			ToggleKeybind = Enum.KeyCode.RightShift,
 			Center = true,
 			AutoShow = true,
@@ -35156,7 +35156,7 @@ Escape Timer: %*]]
 		Greetings:AddLabel({ Text = ("%s, <b>%s</b> "):format(greeting, localPlayer.DisplayName), DoesWrap = true })
 		Greetings:AddDivider()
 		Greetings:AddLabel({ Text = "<b><font color=\"#fffb00\">レゾナンス</font></b> へようこそ！", DoesWrap = true })
-		Greetings:AddLabel({ Text = "cracked by: <font color=\"#baa4ff\">miq_ozeuzeu2</font>", DoesWrap = true })
+		Greetings:AddLabel({ Text = "クラック: <font color=\"#baa4ff\">miq_ozeuzeu2</font>", DoesWrap = true })
 		Greetings:AddLabel({ Text = "クラックの使用をやめないで！このクラック、最高にイケてるよ。", DoesWrap = true })
 	end
 
@@ -35228,7 +35228,7 @@ Escape Timer: %*]]
 		end)
 
 		do
-			local Script = tbl15.Home:AddRightGroupbox("Script", "scroll")
+			local Script = tbl15.Home:AddRightGroupbox("スクリプト", "scroll")
 
 			Script:AddButton({
 				Text = "スクリプトをアンロード",
@@ -35312,7 +35312,7 @@ Escape Timer: %*]]
 
 			Script:AddDropdown("ServerHopSort", {
 				Values = {
-					"最寄りのデータセンター",
+					"最寄り",
 					"最少プレイヤー数",
 					"最大のプレイヤー数",
 					"高いフレームレート",
@@ -35380,7 +35380,7 @@ Escape Timer: %*]]
 		end
 
 		do
-			local Values = tbl15.Player:AddLeftGroupbox("Values", "user")
+			local Values = tbl15.Player:AddLeftGroupbox("価値観", "user")
 
 			Values:AddSlider("WalkspeedS", {
 				Text = "歩行速度",
@@ -35424,7 +35424,7 @@ Escape Timer: %*]]
 		end
 
 		do
-			local Character = tbl15.Player:AddLeftGroupbox("Character", "badge")
+			local Character = tbl15.Player:AddLeftGroupbox("キャラクター", "badge")
 
 			Character:AddToggle("FlyT", {
 				Text = "飛行",
@@ -35676,7 +35676,7 @@ Escape Timer: %*]]
 			}):AddKeyPicker("SpectateKey", { Text = "プレイヤーを観戦", Mode = "Toggle", NoUI = true, SyncToggleState = true })
 
 			Players2:AddToggle("LoopTPToPlayer", {
-				Text = "Loop TP to Player",
+				Text = "プレイヤーにループTPする",
 				Default = false,
 				Callback = function()
 					while toggles.LoopTPToPlayer.Value and task.wait() do
@@ -35693,11 +35693,11 @@ Escape Timer: %*]]
 		end
 
 		do
-			local v22 = tbl15.Player:AddRightGroupbox("Look Event Figures", "person-standing")
+			local v22 = tbl15.Player:AddRightGroupbox("イベントの外観を表示", "person-standing")
 
 			v22:AddDropdown("LookFigure", {
-				Text = "Figure",
-				Values = { "Sideways", "Upside Down" },
+				Text = "外観",
+				Values = { "横向き", "逆さま" },
 				Default = tbl7.LookFigures.Figure,
 				Multi = false,
 				Callback = function(figure)
@@ -35709,10 +35709,10 @@ Escape Timer: %*]]
 				end,
 			})
 
-			v22:AddToggle("LookFigures", { Text = "Enabled", Default = false, Callback = tbl12.SetLookFigures })
+			v22:AddToggle("LookFigures", { Text = "有効化", Default = false, Callback = tbl12.SetLookFigures })
 
 			v22:AddToggle("LookFiguresPreview", {
-				Text = "Show Locally",
+				Text = "ローカルで表示",
 				Default = true,
 				Callback = function(preview)
 					tbl7.LookFigures.Preview = preview
@@ -35725,37 +35725,37 @@ Escape Timer: %*]]
 		end
 
 		do
-			local Animations = tbl15.Player:AddRightGroupbox("Animations", "audio-lines")
+			local Animations = tbl15.Player:AddRightGroupbox("アニメーション", "audio-lines")
 
 			local tbl16 = {
-				Struggle = "rbxassetid://7047322890",
-				Faint = "rbxassetid://181526230",
-				["Floor Faint"] = "rbxassetid://181525546",
-				Levitate = "rbxassetid://313762630",
-				Spinner = "rbxassetid://188632011",
-				["Spin Dance"] = "rbxassetid://429730430",
-				["Spin Dance 2"] = "rbxassetid://186934910",
-				["Float Sit"] = "rbxassetid://179224234",
-				Scared = "rbxassetid://180612465",
-				["Floating Head"] = "rbxassetid://121572214",
-				Crouch = "rbxassetid://182724289",
-				["Moving Dance"] = "rbxassetid://429703734",
-				["Bow Down"] = "rbxassetid://204292303",
-				["Sword Slam"] = "rbxassetid://204295235",
-				Insane = "rbxassetid://33796059",
-				["Mega Insane"] = "rbxassetid://184574340",
-				["Sword Slice"] = "rbxassetid://35978879",
-				["Loop Head"] = "rbxassetid://35154961",
-				["Floor Crawl"] = "rbxassetid://282574440",
-				["Dino Walk"] = "rbxassetid://204328711",
-				["Weird Back"] = "rbxassetid://215384594",
-				["Moon Dance"] = "rbxassetid://45834924",
-				["Full Punch"] = "rbxassetid://204062532",
-				["Full Swing"] = "rbxassetid://218504594",
-				["Arm Turbine"] = "rbxassetid://259438880",
-				["Barrel Roll"] = "rbxassetid://136801964",
-				["Arm Detach"] = "rbxassetid://33169583",
-				["Insane Arms"] = "rbxassetid://27432691",
+				もがく = "rbxassetid://7047322890",
+				かすか = "rbxassetid://181526230",
+				["床のかすみ"] = "rbxassetid://181525546",
+				浮遊する = "rbxassetid://313762630",
+				スピナー = "rbxassetid://188632011",
+				["スピンダンス"] = "rbxassetid://429730430",
+				["スピンダンス 2"] = "rbxassetid://186934910",
+				["フロートシット"] = "rbxassetid://179224234",
+				怖い = "rbxassetid://180612465",
+				["浮遊する頭"] = "rbxassetid://121572214",
+				しゃがむ = "rbxassetid://182724289",
+				["動くダンス"] = "rbxassetid://429703734",
+				["頭を下げる"] = "rbxassetid://204292303",
+				["剣のスラム"] = "rbxassetid://204295235",
+				狂気の沙汰 = "rbxassetid://33796059",
+				["メガインセイン"] = "rbxassetid://184574340",
+				["剣のスライス"] = "rbxassetid://35978879",
+				["ループヘッド"] = "rbxassetid://35154961",
+				["フロアクロール"] = "rbxassetid://282574440",
+				["恐竜の歩き方"] = "rbxassetid://204328711",
+				["奇妙なバック"] = "rbxassetid://215384594",
+				["ムーンダンス"] = "rbxassetid://45834924",
+				["フルパンチ"] = "rbxassetid://204062532",
+				["フルスイング"] = "rbxassetid://218504594",
+				["アームタービン"] = "rbxassetid://259438880",
+				["バレルロール"] = "rbxassetid://136801964",
+				["アームの取り外し"] = "rbxassetid://33169583",
+				["狂った腕"] = "rbxassetid://27432691",
 			}
 
 			local tbl17 = {}
@@ -35772,10 +35772,10 @@ Escape Timer: %*]]
 				Default = 1,
 				Multi = false,
 				Searchable = true,
-				Text = "Animation to Play",
+				Text = "再生するアニメーション",
 			})
 
-			local AnimS = Animations:AddSlider("AnimS", { Text = "Animation Speed", Default = 1, Min = 0, Max = 100 })
+			local AnimS = Animations:AddSlider("AnimS", { Text = "アニメーションの速度", Default = 1, Min = 0, Max = 100 })
 			local v22 = nil
 			local str5 = "Struggle"
 
@@ -35824,7 +35824,7 @@ Escape Timer: %*]]
 			end
 
 			Animations:AddToggle("AnimationToggle", {
-				Text = "Toggle Animation",
+				Text = "アニメーションの切り替え",
 				Default = false,
 				Callback = function(arg)
 					if not arg then
@@ -35861,10 +35861,11 @@ Escape Timer: %*]]
 	end
 
 	do
-		local Line = tbl15.Combat:AddRightGroupbox("Line", "spline")
+		local Line = tbl15.Combat:AddRightGroupbox("Line  
+速度を延長", "spline")
 
 		Line:AddSlider("ExtSpeedSlider", {
-			Text = "Extend speed",
+			Text = "速度を延長",
 			Default = 1,
 			Min = 1,
 			Max = 15,
@@ -35876,7 +35877,7 @@ Escape Timer: %*]]
 		})
 
 		Line:AddToggle("ExtLineToggle", {
-			Text = "Toggle Extend Line",
+			Text = "ラインを拡張するトグル",
 			Default = false,
 			Callback = function(moreLineExtend)
 				tbl8.MoreLineExtend = moreLineExtend
@@ -35886,7 +35887,7 @@ Escape Timer: %*]]
 		Line:AddDivider()
 
 		Line:AddSlider("SupStrengthSlider", {
-			Text = "Strength",
+			Text = "強さ",
 			Default = 400,
 			Min = 300,
 			Max = 5000,
@@ -35898,7 +35899,7 @@ Escape Timer: %*]]
 		})
 
 		Line:AddToggle("SupStrength", {
-			Text = "Super Strength",
+			Text = "スーパーストレングス",
 			Default = false,
 			Callback = function(superStrength)
 				tbl8.SuperStrength = superStrength
@@ -35907,13 +35908,13 @@ Escape Timer: %*]]
 	end
 
 	do
-		local v20 = tbl15.Combat:AddRightTabbox("Server Lag")
+		local v20 = tbl15.Combat:AddRightTabbox("サーバーの遅延")
 		local Lines = v20:AddTab("Lines", "spline")
 
 		Lines:AddToggle("LineLagToggle", {
-			Text = "Line-Lag Server",
+			Text = "ライン遅延サーバー",
 			Default = false,
-			DisabledTooltip = "This function is currently being managed by another function.",
+			DisabledTooltip = "この関数は現在別の関数によって管理されています。",
 			Callback = function(arg)
 				tbl12.SetRuntimeToggle("LagServer", arg)
 
