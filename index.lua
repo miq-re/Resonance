@@ -35728,7 +35728,7 @@ Escape Timer: %*]]
 			local Animations = tbl15.Player:AddRightGroupbox("アニメーション", "audio-lines")
 
 			local tbl16 = {
-				Struggle = "rbxassetid://7047322890",
+				"奮闘" = "rbxassetid://7047322890",
 				Faint = "rbxassetid://181526230",
 				["Floor Faint"] = "rbxassetid://181525546",
 				Levitate = "rbxassetid://313762630",
