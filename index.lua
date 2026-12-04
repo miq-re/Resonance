@@ -35312,7 +35312,7 @@ Escape Timer: %*]]
 
 			Script:AddDropdown("ServerHopSort", {
 				Values = {
-					"最寄りのDataCenter",
+					"最寄りのセ",
 					"Lowest Players",
 					"Highest Players",
 					"Highest FPS",
